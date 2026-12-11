@@ -24,20 +24,23 @@ export const TRANSLATIONS = {
     meta: {
       title: "Морозов Иван Дмитриевич — Резюме",
       description:
-        "Портфолио и академические достижения Ивана Морозова: веб-разработка на Vercel, похвальные листы, олимпиады Хмельницкой области и профессиональный маршрут.",
+        "Портфолио и академические достижения Ивана Морозова: веб-разработка на Vercel, технический стек, похвальные листы, олимпиады Хмельницкой области и образовательный маршрут.",
     },
     brand: {
       monogram: "Иван Морозов",
       subtitle: "РЕЗЮМЕ",
     },
     nav: {
-      directions: "Направления",
       about: "О себе",
+      skills: "Стек",
       projects: "Проекты",
       roadmap: "Маршрут",
       achievements: "Достижения",
+      contact: "Контакты",
       menu: "Меню",
       close: "Закрыть",
+      pdf: "PDF",
+      pdfAria: "Сохранить или распечатать резюме в PDF",
     },
     hero: {
       eyebrow: "ХМЕЛЬНИЦКАЯ ОБЛАСТЬ · 8 КЛАСС · FRONTEND & 3D WEB",
@@ -88,7 +91,7 @@ export const TRANSLATIONS = {
       body1:
         "Меня зовут Морозов Иван Дмитриевич. Я учусь в 8 классе в Хмельницкой области и в свободное время проектирую собственные веб-сервисы — от 3D-симуляторов и PWA-читалок до аналитических платформ.",
       body2:
-        "Среди моих главных качеств — природная любознательность, пунктуальность, системность и умение разбирать сложные задачи на понятные шаги. На уроках алгебры и украинского языка я люблю открытые дискуссии и часто защищаю собственные нестандартные способы решения.",
+        "Я искренне обожаю узнавать что-то новое: если тема или технология цепляет, сразу разбираюсь в ней на практике — именно из этого интереса рождаются и мои веб-проекты, и победы на олимпиадах. Среди моих сильных качеств — пунктуальность, системность и умение раскладывать сложные задачи на понятные шаги; на уроках алгебры и украинского языка я люблю открытые дискуссии и часто защищаю собственные нестандартные решения.",
       body3:
         "Вне учёбы меня вдохновляют видеоигры, поп-культура, комиксы и классический сай-фай 80-х (один из любимых фильмов — «Назад в будущее»). В работе я стремлюсь к выверенному результату, где каждая деталь на своём месте.",
       facts: [
@@ -98,12 +101,34 @@ export const TRANSLATIONS = {
         { label: "Регион", value: "Хмельницкая область, Украина" },
       ],
     },
+    skills: {
+      eyebrow: "ТЕХНИЧЕСКИЙ СТЕК И ЯЗЫКИ",
+      title: "Инструменты, на которых\nстрою проекты",
+      subtitle:
+        "Практический стек, проверенный в реальных деплоях на Vercel — без искусственных процентов, только то, чем пользуюсь в коде.",
+      groups: {
+        frontend: { index: "01", title: "Frontend и 3D-веб" },
+        tools: { index: "02", title: "Инструменты и бэкенд" },
+        languages: { index: "03", title: "Языки общения" },
+      },
+      languageNames: {
+        uk: "Украинский",
+        ru: "Русский",
+        en: "Английский",
+      },
+      languageLevels: {
+        native: "Родной · олимпиадный уровень",
+        fluent: "Свободное владение",
+        technical: "Технический / документация",
+      },
+    },
     projects: {
       eyebrow: "ДОСТИЖЕНИЯ В ВЕБЕ · VERCEL",
       title: "Опубликованные проекты",
       subtitle:
         "Реальные веб-приложения, собранные с нуля и развёрнутые в продакшн на Vercel.",
-      visit: "Открыть проект",
+      visit: "Открыть сайт",
+      code: "Код",
       items: {
         nousmatrix: {
           role: "Аналитическая платформа · Full-stack",
@@ -141,6 +166,38 @@ export const TRANSLATIONS = {
             "Веб-приложение для удобного поиска, просмотра подборок и знакомства с миром кино.",
         },
       },
+    },
+    timeline: {
+      eyebrow: "ЛИНИЯ ПРОГРЕССА",
+      title: "От первого сайта\nк системной инженерии",
+      subtitle:
+        "Короткая хронология ключевых этапов роста — от первых страниц на HTML до 3D-приложений и региональных олимпиад.",
+      steps: [
+        {
+          step: "01",
+          tag: "СТАРТ",
+          title: "Первые шаги в вебе",
+          text: "Собрал первые веб-страницы (my-first-site, FilmSpace), освоил HTML, CSS, JavaScript и деплой на Vercel.",
+        },
+        {
+          step: "02",
+          tag: "3D И PWA",
+          title: "Собственные продукты",
+          text: "Перешёл к сложным интерфейсам: 3D-симулятор PotionsCraft, PWA-читалка ComicFlow, аналитика NousMatrix с Redis и анимационный Sugario.",
+        },
+        {
+          step: "03",
+          tag: "ОЛИМПИАДЫ",
+          title: "Академическая база",
+          text: "Похвальные листы за 5–7 классы, 6 олимпиад I этапа в Хмельницкой области (4 первых места) и выход на II этап по физике, математике и языку/литературе.",
+        },
+        {
+          step: "04",
+          tag: "ВЕКТОР",
+          title: "Курс на НАУ «ХАИ»",
+          text: "Углублённые физика и математика, профильный лицей/колледж после 9 класса и развитие на стыке Frontend-инженерии и практического ИИ.",
+        },
+      ],
     },
     roadmap: {
       eyebrow: "ПРОФОРИЕНТАЦИЯ И ВЕКТОР",
@@ -219,6 +276,19 @@ export const TRANSLATIONS = {
         chemistry: "Химия",
       },
     },
+    contact: {
+      eyebrow: "СВЯЗЬ И ДОКУМЕНТ",
+      title: "Открыт к новым\nзадачам и проектам.",
+      intro:
+        "Все исходники открыты на GitHub, а само резюме можно в один клик сохранить в аккуратный PDF-документ для конкурсов, олимпиад или портфолио.",
+      printCta: "Сохранить резюме в PDF",
+      copyCta: "Скопировать ссылку",
+      copiedCta: "Скопировано ✓",
+      locationLabel: "Локация",
+      locationValue: "Хмельницкая область, Украина",
+      reposLabel: "Репозитории",
+      reposValue: "Открытый код проектов",
+    },
     footer: {
       rights: "Морозов Иван Дмитриевич",
       location: "Хмельницкая область · 2026",
@@ -230,20 +300,23 @@ export const TRANSLATIONS = {
     meta: {
       title: "Морозов Іван Дмитрович — Резюме",
       description:
-        "Портфоліо та академічні досягнення Івана Морозова: веброзробка на Vercel, похвальні листи, олімпіади Хмельницької області та освітній маршрут.",
+        "Портфоліо та академічні досягнення Івана Морозова: веброзробка на Vercel, технічний стек, похвальні листи, олімпіади Хмельницької області та освітній маршрут.",
     },
     brand: {
       monogram: "Іван Морозов",
       subtitle: "РЕЗЮМЕ",
     },
     nav: {
-      directions: "Напрями",
       about: "Про мене",
+      skills: "Стек",
       projects: "Проєкти",
       roadmap: "Маршрут",
       achievements: "Досягнення",
+      contact: "Контакти",
       menu: "Меню",
       close: "Закрити",
+      pdf: "PDF",
+      pdfAria: "Зберегти або роздрукувати резюме у PDF",
     },
     hero: {
       eyebrow: "ХМЕЛЬНИЦЬКА ОБЛАСТЬ · 8 КЛАС · FRONTEND & 3D WEB",
@@ -294,7 +367,7 @@ export const TRANSLATIONS = {
       body1:
         "Мене звати Морозов Іван Дмитрович. Я навчаюся у 8 класі на Хмельниччині та у вільний час проєктую власні вебсервіси — від 3D-симуляторів і PWA-читалок до аналітичних платформ.",
       body2:
-        "Серед моїх сильних рис — природна допитливість, пунктуальність, системність і вміння розкладати складні задачі на зрозумілі складові. На уроках алгебри та української мови люблю відкриті дискусії й часто аргументовано захищаю власні нестандартні рішення.",
+        "Я щиро обожнюю дізнаватися щось нове: якщо тема чи технологія чіпляє, одразу занурююсь і перевіряю її на практиці — саме з цього інтересу народжуються і мої вебпроєкти, і результати на олімпіадах. Серед моїх сильних рис — пунктуальність, системність і вміння розкладати складні задачі на зрозумілі складові; на уроках алгебри та української мови люблю відкриті дискусії й аргументовано захищаю власні нестандартні рішення.",
       body3:
         "Поза навчанням мене надихають відеоігри, попкультура, комікси та класичний сай-фай 80-х (зокрема «Назад у майбутнє»). У роботі прагну вивіреного результату, де кожна деталь на своєму місці.",
       facts: [
@@ -304,12 +377,34 @@ export const TRANSLATIONS = {
         { label: "Регіон", value: "Хмельницька область, Україна" },
       ],
     },
+    skills: {
+      eyebrow: "ТЕХНІЧНИЙ СТЕК І МОВИ",
+      title: "Інструменти, на яких\nбудую проєкти",
+      subtitle:
+        "Практичний стек, перевірений у реальних деплоях на Vercel — без штучних відсотків, лише те, чим користуюся в коді.",
+      groups: {
+        frontend: { index: "01", title: "Frontend та 3D-веб" },
+        tools: { index: "02", title: "Інструменти й бекенд" },
+        languages: { index: "03", title: "Мови спілкування" },
+      },
+      languageNames: {
+        uk: "Українська",
+        ru: "Російська",
+        en: "Англійська",
+      },
+      languageLevels: {
+        native: "Рідна · олімпіадний рівень",
+        fluent: "Вільне володіння",
+        technical: "Технічна / документація",
+      },
+    },
     projects: {
       eyebrow: "ДОСЯГНЕННЯ У ВЕБІ · VERCEL",
       title: "Опубліковані проєкти",
       subtitle:
         "Реальні вебзастосунки, створені з нуля та розгорнуті в продакшн на Vercel.",
-      visit: "Відкрити проєкт",
+      visit: "Відкрити сайт",
+      code: "Код",
       items: {
         nousmatrix: {
           role: "Аналітична платформа · Full-stack",
@@ -347,6 +442,38 @@ export const TRANSLATIONS = {
             "Вебзастосунок для зручного пошуку, перегляду добірок і знайомства зі світом кіно.",
         },
       },
+    },
+    timeline: {
+      eyebrow: "ЛІНІЯ ПРОГРЕСУ",
+      title: "Від першого сайту\nдо системної інженерії",
+      subtitle:
+        "Коротка хронологія ключових етапів росту — від перших сторінок на HTML до 3D-застосунків і обласних олімпіад.",
+      steps: [
+        {
+          step: "01",
+          tag: "СТАРТ",
+          title: "Перші кроки у вебі",
+          text: "Створив перші вебсторінки (my-first-site, FilmSpace), опанував HTML, CSS, JavaScript та деплой на Vercel.",
+        },
+        {
+          step: "02",
+          tag: "3D ТА PWA",
+          title: "Власні продукти",
+          text: "Перейшов до складних інтерфейсів: 3D-симулятор PotionsCraft, PWA-читалка ComicFlow, аналітика NousMatrix із Redis та анімаційний Sugario.",
+        },
+        {
+          step: "03",
+          tag: "ОЛІМПІАДИ",
+          title: "Академічна база",
+          text: "Похвальні листи за 5–7 класи, 6 олімпіад I етапу на Хмельниччині (4 перших місця) та вихід на II етап із фізики, математики й мови/літератури.",
+        },
+        {
+          step: "04",
+          tag: "ВЕКТОР",
+          title: "Курс на НАУ «ХАІ»",
+          text: "Поглиблені фізика та математика, профільний ліцей/коледж після 9 класу й розвиток на перетині Frontend-інженерії та практичного ШІ.",
+        },
+      ],
     },
     roadmap: {
       eyebrow: "ПРОФОРІЄНТАЦІЯ ТА ВЕКТОР",
@@ -425,6 +552,19 @@ export const TRANSLATIONS = {
         chemistry: "Хімія",
       },
     },
+    contact: {
+      eyebrow: "ЗВ’ЯЗОК ТА ДОКУМЕНТ",
+      title: "Відкритий до нових\nзадач і проєктів.",
+      intro:
+        "Увесь відкритий код доступний на GitHub, а резюме можна в один клік зберегти в охайний PDF-документ для конкурсів, МАН чи портфоліо.",
+      printCta: "Зберегти резюме у PDF",
+      copyCta: "Скопіювати посилання",
+      copiedCta: "Скопійовано ✓",
+      locationLabel: "Локація",
+      locationValue: "Хмельницька область, Україна",
+      reposLabel: "Репозиторії",
+      reposValue: "Відкритий код проєктів",
+    },
     footer: {
       rights: "Морозов Іван Дмитрович",
       location: "Хмельницька область · 2026",
@@ -436,20 +576,23 @@ export const TRANSLATIONS = {
     meta: {
       title: "Ivan Morozov — Resume & Portfolio",
       description:
-        "Resume and academic achievements of Ivan Dmytrovych Morozov: Vercel web engineering projects, school honor certificates, Khmelnytskyi regional olympiad awards, and career roadmap.",
+        "Resume and academic achievements of Ivan Dmytrovych Morozov: Vercel web engineering projects, tech stack, honor certificates, Khmelnytskyi regional olympiad awards, and career roadmap.",
     },
     brand: {
       monogram: "Ivan Morozov",
       subtitle: "RESUME",
     },
     nav: {
-      directions: "Focus",
       about: "About",
+      skills: "Stack",
       projects: "Projects",
       roadmap: "Roadmap",
       achievements: "Achievements",
+      contact: "Contact",
       menu: "Menu",
       close: "Close",
+      pdf: "PDF",
+      pdfAria: "Save or print resume as PDF",
     },
     hero: {
       eyebrow: "KHMELNYTSKYI REGION · GRADE 8 · FRONTEND & 3D WEB",
@@ -500,7 +643,7 @@ export const TRANSLATIONS = {
       body1:
         "My name is Ivan Dmytrovych Morozov. I am an 8th-grade student in the Khmelnytskyi region of Ukraine who designs and ships real web applications—from 3D simulators and offline-ready PWA readers to analytical platforms.",
       body2:
-        "My core strengths are curiosity, punctuality, systemic thinking, and breaking complex problems into clear components. In algebra and language classes, I enjoy open discussions and defending original approaches outside the standard template.",
+        "I genuinely love learning new things: whenever an idea or technology sparks my interest, I dive straight in and test it in practice—which is what drives both my web builds and my olympiad results. My core strengths are punctuality, systemic thinking, and breaking complex problems into clear steps; in algebra and language classes, I enjoy open discussions and defending original approaches outside the standard template.",
       body3:
         "Outside class, I am drawn to video games, pop culture, comics, and classic 1980s sci-fi cinema (especially Back to the Future). In every build, I aim for a crafted result where every detail belongs.",
       facts: [
@@ -510,12 +653,34 @@ export const TRANSLATIONS = {
         { label: "Location", value: "Khmelnytskyi Oblast, Ukraine" },
       ],
     },
+    skills: {
+      eyebrow: "TECH STACK & LANGUAGES",
+      title: "Tools powering\nmy shipped work",
+      subtitle:
+        "A practical stack battle-tested in live Vercel deployments—no arbitrary percentage bars, only technologies used in real code.",
+      groups: {
+        frontend: { index: "01", title: "Frontend & 3D Web" },
+        tools: { index: "02", title: "Tools & Infrastructure" },
+        languages: { index: "03", title: "Spoken Languages" },
+      },
+      languageNames: {
+        uk: "Ukrainian",
+        ru: "Russian",
+        en: "English",
+      },
+      languageLevels: {
+        native: "Native · Olympiad 1st place",
+        fluent: "Fluent",
+        technical: "Technical / Documentation",
+      },
+    },
     projects: {
       eyebrow: "WEB ACHIEVEMENTS · VERCEL",
       title: "Shipped Projects",
       subtitle:
         "Real-world web applications designed, engineered, and deployed live on Vercel.",
       visit: "Visit live site",
+      code: "Code",
       items: {
         nousmatrix: {
           role: "Analytical Platform · Full-stack",
@@ -553,6 +718,38 @@ export const TRANSLATIONS = {
             "Curated web interface for exploring films, collections, and visual cinema metadata.",
         },
       },
+    },
+    timeline: {
+      eyebrow: "PROGRESS TIMELINE",
+      title: "From first webpage\nto systems engineering",
+      subtitle:
+        "A brief chronology of key milestones—from early HTML experiments to 3D web apps and regional academic olympiads.",
+      steps: [
+        {
+          step: "01",
+          tag: "START",
+          title: "First Steps on the Web",
+          text: "Built initial websites (my-first-site, FilmSpace), mastering core HTML, CSS, JavaScript, and Vercel deployments.",
+        },
+        {
+          step: "02",
+          tag: "3D & PWA",
+          title: "Interactive Products",
+          text: "Advanced to rich applications: 3D PotionsCraft simulator, offline PWA ComicFlow, Redis-backed NousMatrix, and motion-driven Sugario.",
+        },
+        {
+          step: "03",
+          tag: "OLYMPIADS",
+          title: "Academic Foundation",
+          text: "Honor Certificates in grades 5–7, 6 Stage I olympiads in Khmelnytskyi Region (four 1st places), advancing to Stage II in Physics, Math & Language/Lit.",
+        },
+        {
+          step: "04",
+          tag: "HORIZON",
+          title: "Course to KhAI",
+          text: "Deepening Physics & Math, aiming for KhAI lyceum/college after Grade 9 and a career uniting Frontend Engineering with practical AI.",
+        },
+      ],
     },
     roadmap: {
       eyebrow: "CAREER VECTOR & PLAN",
@@ -635,6 +832,19 @@ export const TRANSLATIONS = {
         biology: "Biology",
         chemistry: "Chemistry",
       },
+    },
+    contact: {
+      eyebrow: "CONTACT & DOCUMENT",
+      title: "Open to new\nchallenges & projects.",
+      intro:
+        "All public source code lives on GitHub, and this resume exports cleanly to a print-ready PDF document in a single click.",
+      printCta: "Save resume as PDF",
+      copyCta: "Copy resume link",
+      copiedCta: "Copied ✓",
+      locationLabel: "Location",
+      locationValue: "Khmelnytskyi Region, Ukraine",
+      reposLabel: "Repositories",
+      reposValue: "Open-source project code",
     },
     footer: {
       rights: "Ivan Dmytrovych Morozov",

@@ -9,19 +9,25 @@ function getNested(obj, path) {
   return path.split(".").reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : ""), obj);
 }
 
-/* ── 1. Clock & Automatic Time-Based Body Class (06:00–17:59 light, else dark)
-      Only updates <body> class on initial load or when crossing 06:00 / 18:00,
+/* ── 1. Clock & Global Solar Day/Night Theme on <body>
+      Switches automatically at real local sunrise/sunset for any timezone on Earth.
+      Only updates <body> class on initial load or when crossing sunrise/sunset,
       so changing class="theme-light" <-> "theme-dark" in DevTools (F12) sticks! */
 let lastAutoIsDay = null;
 
 function syncClockAndTheme(forceTheme = false) {
   const now = new Date();
   const hour = now.getHours();
-  const isDay = hour >= 6 && hour < 18;
+  const isDay =
+    window.SolarTheme && typeof window.SolarTheme.isCurrentlyDaylight === "function"
+      ? window.SolarTheme.isCurrentlyDaylight(now)
+      : hour >= 6 && hour < 18;
 
   if (forceTheme || (lastAutoIsDay !== null && lastAutoIsDay !== isDay)) {
     document.body.classList.remove("theme-light", "theme-dark");
     document.body.classList.add(isDay ? "theme-light" : "theme-dark");
+    const metaTheme = document.getElementById("metaThemeColor");
+    if (metaTheme) metaTheme.setAttribute("content", isDay ? "#FAF3EA" : "#0E131A");
   }
   lastAutoIsDay = isDay;
 
@@ -130,66 +136,308 @@ function renderAboutFacts() {
   });
 }
 
-function renderProjects() {
-  const grid = document.getElementById("projectsGrid");
+function renderSkills() {
+  const grid = document.getElementById("skillsGrid");
   if (!grid) return;
   grid.innerHTML = "";
 
-  RESUME_DATA.vercelProjects.forEach((proj, idx) => {
-    const copy = t.projects.items[proj.id] || { role: "Web Project", description: "" };
+  const groups = [
+    {
+      meta: t.skills.groups.frontend,
+      items: RESUME_DATA.skills.frontend.map((name) => ({ label: name })),
+    },
+    {
+      meta: t.skills.groups.tools,
+      items: RESUME_DATA.skills.tools.map((name) => ({ label: name })),
+    },
+    {
+      meta: t.skills.groups.languages,
+      items: RESUME_DATA.skills.languages.map((item) => ({
+        label: t.skills.languageNames[item.id] || item.id,
+        level: t.skills.languageLevels[item.levelKey] || "",
+      })),
+    },
+  ];
 
+  groups.forEach((group, idx) => {
     const card = document.createElement("article");
-    card.className = `project-card reveal-card${proj.featured ? " is-featured" : ""}`;
+    card.className = "skill-card reveal-card";
     card.setAttribute("data-reveal", "");
-    card.style.setProperty("--stagger", `${(idx % 2) * 110}ms`);
+    card.style.setProperty("--stagger", `${idx * 100}ms`);
 
-    const body = document.createElement("div");
+    const top = document.createElement("div");
+    top.className = "direction-top";
 
-    const head = document.createElement("div");
-    head.className = "project-head";
+    const num = document.createElement("span");
+    num.className = "direction-index";
+    num.textContent = group.meta.index;
 
-    const role = document.createElement("span");
-    role.className = "project-role";
-    role.textContent = copy.role;
+    const title = document.createElement("span");
+    title.className = "direction-eyebrow";
+    title.textContent = group.meta.title;
 
-    const year = document.createElement("span");
-    year.className = "project-year";
-    year.textContent = proj.year;
+    top.append(num, title);
 
-    head.append(role, year);
+    const ul = document.createElement("ul");
+    ul.className = "skill-list";
 
-    const h3 = document.createElement("h3");
-    h3.className = "project-name";
-    h3.textContent = proj.name;
+    group.items.forEach((it) => {
+      const li = document.createElement("li");
+      li.className = "skill-item";
 
-    const desc = document.createElement("p");
-    desc.className = "project-desc";
-    desc.textContent = copy.description;
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = it.label;
+      li.appendChild(nameSpan);
 
-    body.append(head, h3, desc);
+      if (it.level) {
+        const lvl = document.createElement("span");
+        lvl.className = "skill-lang-level";
+        lvl.textContent = it.level;
+        li.appendChild(lvl);
+      }
 
-    const foot = document.createElement("div");
-    foot.className = "project-foot";
-
-    const tags = document.createElement("div");
-    tags.className = "project-tags";
-    proj.stack.forEach((tech) => {
-      const span = document.createElement("span");
-      span.className = "project-tag";
-      span.textContent = tech;
-      tags.appendChild(span);
+      ul.appendChild(li);
     });
 
-    const link = document.createElement("a");
-    link.className = "project-link draw-line";
-    link.href = proj.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.innerHTML = `<span>${t.projects.visit}</span><span aria-hidden="true">↗</span>`;
-
-    foot.append(tags, link);
-    card.append(body, foot);
+    card.append(top, ul);
     grid.appendChild(card);
+  });
+}
+
+function buildProjectCard(proj, idx, mod) {
+  const copy = t.projects.items[proj.id] || { role: "Web Project", description: "" };
+
+  const card = document.createElement("article");
+  card.className = `project-card reveal-card${proj.featured ? " is-featured" : ""}`;
+  card.setAttribute("data-reveal", "");
+  card.style.setProperty("--stagger", `${(idx % mod) * 100}ms`);
+
+  const body = document.createElement("div");
+
+  if (proj.preview) {
+    const previewLink = document.createElement("a");
+    previewLink.className = "project-preview";
+    previewLink.href = proj.url;
+    previewLink.target = "_blank";
+    previewLink.rel = "noopener noreferrer";
+    previewLink.setAttribute("aria-label", `${proj.name} — ${t.projects.visit}`);
+
+    const img = document.createElement("img");
+    img.src = proj.preview;
+    img.alt = `${proj.name} preview`;
+    img.loading = "lazy";
+    img.width = 960;
+    img.height = 600;
+    previewLink.appendChild(img);
+    body.appendChild(previewLink);
+  }
+
+  const head = document.createElement("div");
+  head.className = "project-head";
+
+  const role = document.createElement("span");
+  role.className = "project-role";
+  role.textContent = copy.role;
+
+  const year = document.createElement("span");
+  year.className = "project-year";
+  year.textContent = proj.year;
+
+  head.append(role, year);
+
+  const h3 = document.createElement("h3");
+  h3.className = "project-name";
+  h3.textContent = proj.name;
+
+  const desc = document.createElement("p");
+  desc.className = "project-desc";
+  desc.textContent = copy.description;
+
+  body.append(head, h3, desc);
+
+  const foot = document.createElement("div");
+  foot.className = "project-foot";
+
+  const tags = document.createElement("div");
+  tags.className = "project-tags";
+  proj.stack.forEach((tech) => {
+    const span = document.createElement("span");
+    span.className = "project-tag";
+    span.textContent = tech;
+    tags.appendChild(span);
+  });
+
+  const links = document.createElement("div");
+  links.className = "project-links";
+
+  if (proj.repo) {
+    const repoLink = document.createElement("a");
+    repoLink.className = "project-link project-link--muted draw-line";
+    repoLink.href = proj.repo;
+    repoLink.target = "_blank";
+    repoLink.rel = "noopener noreferrer";
+    repoLink.textContent = t.projects.code;
+    links.appendChild(repoLink);
+  }
+
+  const liveLink = document.createElement("a");
+  liveLink.className = "project-link draw-line";
+  liveLink.href = proj.url;
+  liveLink.target = "_blank";
+  liveLink.rel = "noopener noreferrer";
+  liveLink.innerHTML = `<span>${t.projects.visit}</span><span aria-hidden="true">↗</span>`;
+  links.appendChild(liveLink);
+
+  foot.append(tags, links);
+  card.append(body, foot);
+  return card;
+}
+
+function renderProjects() {
+  const featuredGrid = document.getElementById("projectsFeaturedGrid");
+  const grid = document.getElementById("projectsGrid");
+  if (!featuredGrid || !grid) return;
+  featuredGrid.innerHTML = "";
+  grid.innerHTML = "";
+
+  const featured = RESUME_DATA.vercelProjects.filter((p) => p.featured);
+  const rest = RESUME_DATA.vercelProjects.filter((p) => !p.featured);
+
+  featured.forEach((proj, idx) => {
+    featuredGrid.appendChild(buildProjectCard(proj, idx, 3));
+  });
+
+  rest.forEach((proj, idx) => {
+    grid.appendChild(buildProjectCard(proj, idx, 2));
+  });
+}
+
+function renderTimeline() {
+  const grid = document.getElementById("timelineGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+
+  t.timeline.steps.forEach((item, idx) => {
+    const li = document.createElement("li");
+    li.className = "timeline-card reveal-card";
+    li.setAttribute("data-reveal", "");
+    li.style.setProperty("--stagger", `${idx * 95}ms`);
+
+    const meta = document.createElement("div");
+    meta.className = "timeline-meta";
+
+    const step = document.createElement("span");
+    step.className = "timeline-step";
+    step.textContent = item.step;
+
+    const tag = document.createElement("span");
+    tag.className = "timeline-tag";
+    tag.textContent = item.tag;
+
+    meta.append(step, tag);
+
+    const h3 = document.createElement("h3");
+    h3.className = "timeline-title";
+    h3.textContent = item.title;
+
+    const p = document.createElement("p");
+    p.className = "timeline-text";
+    p.textContent = item.text;
+
+    li.append(meta, h3, p);
+    grid.appendChild(li);
+  });
+}
+
+function renderContacts() {
+  const list = document.getElementById("contactList");
+  if (!list) return;
+  list.innerHTML = "";
+
+  const rows = [];
+  const { github, telegram, email } = RESUME_DATA.contacts || {};
+
+  if (github) rows.push(github);
+  if (telegram) rows.push(telegram);
+  if (email) rows.push(email);
+
+  rows.push({
+    label: t.contact.locationLabel,
+    value: t.contact.locationValue,
+    url: null,
+  });
+
+  rows.forEach((item) => {
+    const wrap = document.createElement("div");
+    wrap.className = "contact-row";
+
+    const dt = document.createElement("dt");
+    dt.textContent = item.label;
+
+    const dd = document.createElement("dd");
+    if (item.url) {
+      const a = document.createElement("a");
+      a.className = "draw-line";
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.innerHTML = `<span>${item.value}</span><span aria-hidden="true">↗</span>`;
+      dd.appendChild(a);
+    } else {
+      dd.textContent = item.value;
+    }
+
+    wrap.append(dt, dd);
+    list.appendChild(wrap);
+  });
+}
+
+function initPrintButtons() {
+  const headerBtn = document.getElementById("headerPdfBtn");
+  if (headerBtn) headerBtn.setAttribute("aria-label", t.nav.pdfAria);
+
+  document.querySelectorAll("[data-print-trigger]").forEach((btn) => {
+    btn.addEventListener("click", () => window.print());
+  });
+}
+
+function initCopyLinkButton() {
+  const btn = document.getElementById("copyLinkBtn");
+  const label = document.getElementById("copyLinkLabel");
+  if (!btn || !label) return;
+
+  let timer = null;
+
+  btn.addEventListener("click", async () => {
+    const url = window.location.href;
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+        ok = true;
+      }
+    } catch (_) {
+      ok = false;
+    }
+
+    if (!ok) {
+      const input = document.createElement("input");
+      input.value = url;
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand("copy");
+      } catch (_) {}
+      document.body.removeChild(input);
+    }
+
+    btn.classList.add("is-copied");
+    label.textContent = t.contact.copiedCta;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      btn.classList.remove("is-copied");
+      label.textContent = t.contact.copyCta;
+    }, 2200);
   });
 }
 
@@ -437,15 +685,34 @@ function initScrollReveal() {
 function initScrollBehaviors() {
   const header = document.getElementById("siteHeader");
   const scrollCue = document.getElementById("scrollCue");
+  const progressBar = document.getElementById("readProgressBar");
+  const portraitImg = document.querySelector(".portrait-img");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const navLinks = Array.from(document.querySelectorAll(".desktop-nav .nav-link"));
   const sections = navLinks
     .map((link) => document.getElementById(link.dataset.section))
     .filter(Boolean);
 
-  function onScroll() {
+  let rafPending = false;
+
+  function updateScrollUI() {
+    rafPending = false;
     const y = window.scrollY;
     if (header) header.classList.toggle("scrolled", y > 36);
     if (scrollCue) scrollCue.classList.toggle("hidden", y > 60);
+
+    // 2px reading progress bar
+    if (progressBar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, y / maxScroll));
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    // Subtle portrait micro-parallax while hero is in view
+    if (portraitImg && !reducedMotion && y < window.innerHeight * 1.2) {
+      const shift = Math.min(18, Math.max(-18, y * 0.045));
+      portraitImg.style.setProperty("--parallax-y", `${shift.toFixed(1)}px`);
+    }
 
     const marker = y + window.innerHeight * 0.35;
     let activeId = "";
@@ -458,8 +725,16 @@ function initScrollBehaviors() {
     });
   }
 
+  function onScroll() {
+    if (!rafPending) {
+      rafPending = true;
+      window.requestAnimationFrame(updateScrollUI);
+    }
+  }
+
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  window.addEventListener("resize", onScroll, { passive: true });
+  updateScrollUI();
 }
 
 /* ── 6. Mobile Drawer Navigation ──────────────────────────────────────────── */
@@ -501,12 +776,17 @@ syncClockAndTheme(true);
 renderHeroStats();
 renderDirections();
 renderAboutFacts();
+renderSkills();
 renderProjects();
+renderTimeline();
 renderRoadmap();
 renderAchievements();
+renderContacts();
+initPrintButtons();
+initCopyLinkButton();
 initScrollReveal();
 initScrollBehaviors();
 initMobileDrawer();
 
-// Update clock every 15s; only auto-switch body theme class when crossing 06:00 or 18:00
+// Update clock every 15s; only auto-switch body theme class when crossing local sunrise or sunset
 window.setInterval(() => syncClockAndTheme(false), 15_000);
