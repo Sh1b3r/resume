@@ -1,15 +1,150 @@
 /**
  * ============================================================================
- *  ДАННЫЕ РЕЗЮМЕ — Морозов Иван Дмитриевич
+ *  PORTFOLIO DATA — Ivan Morozov (Sh1b3r)
  * ============================================================================
- *  Чтобы добавить результаты II этапа олимпиад, просто найди секцию
- *  `stage2Olympiads` ниже и поменяй `place: null` на нужное число (1, 2, 3...).
- *  Чтобы добавить Telegram или Email в блок контактов — впиши их в `contacts`.
+ *  All 5 flagship projects are verified directly from C:\Users\Vanya\Documents\WEB.
+ *  - To add Stage II Olympiad results, update `place: null` -> 1, 2, 3... below.
+ *  - To add Telegram or Email to Contacts, fill in `contacts.telegram` / `email`.
  * ============================================================================
  */
 
-export const RESUME_DATA = {
-  // ── 1. Похвальные листы (5–7 классы, 8-й класс в процессе) ─────────────────
+export const PORTFOLIO_DATA = {
+  // ── 1. Flagship Projects (Verified from local workspaces & Vercel) ─────────
+  projects: [
+    {
+      id: "nousmatrix",
+      name: "Nous Matrix",
+      category: "fullstack",
+      year: "2026",
+      liveUrl: "https://nous-matrix.vercel.app",
+      repoUrl: "https://github.com/Sh1b3r/nousmatrix",
+      preview: "./assets/previews/nousmatrix.jpg",
+      metrics: ["React 19", "Upstash Redis", "Serverless API"],
+      stack: [
+        "React 19",
+        "Vite 6",
+        "Upstash Redis",
+        "Vercel Functions",
+        "html2canvas",
+        "Vercel Analytics",
+        "Node Test Runner",
+      ],
+      featured: true,
+    },
+    {
+      id: "crimsonecho",
+      name: "Crimson Echo",
+      category: "graphics",
+      year: "2026",
+      liveUrl: null,
+      repoUrl: null,
+      preview: "./assets/previews/crimsonecho.jpg",
+      metrics: ["60 FPS Raycaster", "50 Levels", "Web Audio Synth"],
+      stack: [
+        "HTML5 Canvas 2D",
+        "Vanilla ES6+ JS",
+        "Web Audio API",
+        "2D Raycasting",
+        "Node.js HTTP",
+        "JSON Leaderboard DB",
+      ],
+      featured: true,
+    },
+    {
+      id: "potionscraft",
+      name: "PotionsCraft",
+      category: "frontend",
+      year: "2026",
+      liveUrl: "https://potions-craft.vercel.app",
+      repoUrl: "https://github.com/Sh1b3r/PotionsCraft",
+      preview: "./assets/previews/potionscraft.jpg",
+      metrics: ["135 Variants", "12 Languages", "Vitest Suite"],
+      stack: [
+        "React 19.2",
+        "Vite 7",
+        "Vitest 5",
+        "PWA Service Worker",
+        "12-Lang i18n",
+        "Vercel Analytics",
+      ],
+      featured: true,
+    },
+    {
+      id: "comicflow",
+      name: "ComicFlow",
+      category: "pwa",
+      year: "2026",
+      liveUrl: "https://c0m1cfl0w.vercel.app",
+      repoUrl: "https://github.com/Sh1b3r/ComicFlow",
+      preview: "./assets/previews/comicflow.jpg",
+      metrics: ["Offline PWA", "Sharp Panel Slicer", "Zero Framework"],
+      stack: [
+        "Vanilla JS",
+        "PWA & Service Worker",
+        "Node.js",
+        "Sharp Image Pipeline",
+        "CSS3",
+        "Vercel",
+      ],
+      featured: false,
+    },
+    {
+      id: "filmspace",
+      name: "FilmSpace",
+      category: "fullstack",
+      year: "2026",
+      liveUrl: "https://filmspace-cinema.vercel.app",
+      repoUrl: null,
+      preview: "./assets/previews/filmspace.jpg",
+      metrics: ["Supabase Auth", "Cinemeta API", "Capacitor Mobile"],
+      stack: [
+        "Vanilla JS",
+        "Supabase",
+        "Cinemeta API",
+        "Capacitor",
+        "PWA Manifest",
+        "WebP Assets",
+        "Vercel",
+      ],
+      featured: false,
+    },
+  ],
+
+  // ── 2. Filterable Skills Matrix (Mapped to real projects) ──────────────────
+  skills: [
+    { name: "React 19", category: "frontend", projects: ["Nous Matrix", "PotionsCraft"] },
+    { name: "JavaScript (ES6+)", category: "frontend", projects: ["Nous Matrix", "Crimson Echo", "PotionsCraft", "ComicFlow", "FilmSpace"] },
+    { name: "HTML5 & Semantic A11y", category: "frontend", projects: ["Nous Matrix", "Crimson Echo", "PotionsCraft", "ComicFlow", "FilmSpace"] },
+    { name: "CSS3 & Responsive Systems", category: "frontend", projects: ["Nous Matrix", "Crimson Echo", "PotionsCraft", "ComicFlow", "FilmSpace"] },
+    { name: "Multi-Language i18n", category: "frontend", projects: ["Nous Matrix", "Crimson Echo", "PotionsCraft", "FilmSpace"] },
+    { name: "PWA & Service Workers", category: "frontend", projects: ["PotionsCraft", "ComicFlow", "FilmSpace"] },
+
+    { name: "HTML5 Canvas 2D", category: "graphics", projects: ["Crimson Echo"] },
+    { name: "2D Raycasting & Physics", category: "graphics", projects: ["Crimson Echo"] },
+    { name: "Web Audio API Synthesis", category: "graphics", projects: ["Crimson Echo", "PotionsCraft"] },
+    { name: "Motion & Scroll Choreography", category: "graphics", projects: ["Nous Matrix", "PotionsCraft", "ComicFlow"] },
+    { name: "html2canvas Export", category: "graphics", projects: ["Nous Matrix"] },
+
+    { name: "Node.js & HTTP Servers", category: "backend", projects: ["Crimson Echo", "ComicFlow", "Nous Matrix"] },
+    { name: "Vercel Serverless Functions", category: "backend", projects: ["Nous Matrix"] },
+    { name: "Upstash Redis", category: "backend", projects: ["Nous Matrix"] },
+    { name: "Supabase Auth & Sync", category: "backend", projects: ["FilmSpace"] },
+    { name: "REST & Cinemeta / Enka APIs", category: "backend", projects: ["Nous Matrix", "FilmSpace"] },
+
+    { name: "Vite 6 / 7", category: "tooling", projects: ["Nous Matrix", "PotionsCraft"] },
+    { name: "Vitest & Node Test Runner", category: "tooling", projects: ["PotionsCraft", "Nous Matrix"] },
+    { name: "Sharp Image Pipelines", category: "tooling", projects: ["ComicFlow"] },
+    { name: "Capacitor (Mobile Packaging)", category: "tooling", projects: ["FilmSpace"] },
+    { name: "Git, GitHub & Vercel", category: "tooling", projects: ["Nous Matrix", "PotionsCraft", "ComicFlow", "FilmSpace"] },
+  ],
+
+  languages: [
+    { id: "uk", levelKey: "native" },
+    { id: "ru", levelKey: "fluent" },
+    { id: "en", levelKey: "technical" },
+  ],
+
+  // ── 3. Academic Honors & Olympiads (Khmelnytskyi Region) ───────────────────
   schoolHonors: [
     { grade: 5, status: "completed" },
     { grade: 6, status: "completed" },
@@ -17,7 +152,6 @@ export const RESUME_DATA = {
     { grade: 8, status: "in_progress" },
   ],
 
-  // ── 2. Олимпиады — I этап (Хмельницкая область, 6 предметов) ───────────────
   stage1Olympiads: [
     { id: "math",      place: 1 },
     { id: "physics",   place: 1 },
@@ -27,132 +161,22 @@ export const RESUME_DATA = {
     { id: "chemistry", place: 4 },
   ],
 
-  // ── 3. Олимпиады — II этап (Хмельницкая область) ───────────────────────────
-  // 👇 ДОПИШИ СЮДА МЕСТА, КОГДА БУДУТ РЕЗУЛЬТАТЫ II ЭТАПА!
-  //    Пример: { id: "physics", place: 1 }  или  { id: "math", place: 2 }
-  //    Пока стоит `place: null`, отображается статус «Ожидается».
+  // 👇 Fill in Stage II places when results arrive (e.g., place: 1, 2, or 3)
   stage2Olympiads: [
-    {
-      id: "physics",
-      place: null, // <-- Впиши место по физике (например: 1, 2 или 3)
-    },
-    {
-      id: "math",
-      place: null, // <-- Впиши место по математике (например: 1, 2 или 3)
-    },
-    {
-      id: "ukrainian",
-      place: null, // <-- Впиши место по укр. языку и литературе (например: 1, 2 или 3)
-    },
+    { id: "physics",   place: null },
+    { id: "math",      place: null },
+    { id: "ukrainian", place: null },
   ],
 
-  // ── 4. Веб-проекты на Vercel ───────────────────────────────────────────────
-  vercelProjects: [
-    {
-      id: "nousmatrix",
-      name: "NousMatrix",
-      url: "https://nous-matrix.vercel.app",
-      repo: "https://github.com/Sh1b3r/nousmatrix",
-      preview: "./assets/previews/nousmatrix.jpg",
-      year: "2026",
-      stack: ["React 19", "Upstash Redis", "i18n", "Vercel"],
-      featured: true,
-    },
-    {
-      id: "potionscraft",
-      name: "PotionsCraft",
-      url: "https://potions-craft.vercel.app",
-      repo: "https://github.com/Sh1b3r/PotionsCraft",
-      preview: "./assets/previews/potionscraft.jpg",
-      year: "2026",
-      stack: ["React 19", "Three.js", "R3F", "3D UI"],
-      featured: true,
-    },
-    {
-      id: "comicflow",
-      name: "ComicFlow",
-      url: "https://c0m1cfl0w.vercel.app",
-      repo: "https://github.com/Sh1b3r/ComicFlow",
-      preview: "./assets/previews/comicflow.jpg",
-      year: "2026",
-      stack: ["PWA", "Service Worker", "Sharp", "JS"],
-      featured: true,
-    },
-    {
-      id: "popshop",
-      name: "POP! Shop",
-      url: "https://pop-shop-legacy.vercel.app",
-      repo: "https://github.com/Sh1b3r/-Pop-",
-      preview: "./assets/previews/popshop.jpg",
-      year: "2026",
-      stack: ["React 19", "Three.js", "Tailwind", "Zod"],
-      featured: false,
-    },
-    {
-      id: "sugario",
-      name: "Sugario",
-      url: "https://sugario.vercel.app",
-      preview: "./assets/previews/sugario.jpg",
-      year: "2026",
-      stack: ["Motion", "Scroll Reveal", "UI/UX", "Vercel"],
-      featured: false,
-    },
-    {
-      id: "justbetterimages",
-      name: "Just Better Images",
-      url: "https://just-better-images.vercel.app",
-      repo: "https://github.com/Sh1b3r/school-project",
-      preview: "./assets/previews/justbetterimages.jpg",
-      year: "2026",
-      stack: ["Canvas", "Web Tool", "HTML/CSS/JS"],
-      featured: false,
-    },
-    {
-      id: "filmspace",
-      name: "FilmSpace",
-      url: "https://filmspace-seven.vercel.app",
-      preview: "./assets/previews/filmspace.jpg",
-      year: "2026",
-      stack: ["Web App", "Media UI", "Vercel"],
-      featured: false,
-    },
-  ],
-
-  // ── 5. Технический стек и языки ────────────────────────────────────────────
-  skills: {
-    frontend: [
-      "HTML5 & Semantic Markup",
-      "CSS3 / Responsive & Print Layout",
-      "JavaScript (ES2024+)",
-      "React 19",
-      "Three.js & React Three Fiber",
-      "Tailwind CSS",
-      "PWA & Service Workers",
-    ],
-    tools: [
-      "Vercel Deployments & Analytics",
-      "Git & GitHub",
-      "Upstash Redis",
-      "Node.js & CLI Scripts",
-      "Canvas API & Sharp",
-      "Auto-i18n & Motion Choreography",
-    ],
-    languages: [
-      { id: "uk", levelKey: "native" },
-      { id: "ru", levelKey: "fluent" },
-      { id: "en", levelKey: "technical" }, // <-- Можешь уточнить свой уровень в i18n.js
-    ],
-  },
-
-  // ── 6. Контакты ────────────────────────────────────────────────────────────
-  // 👇 Можешь вписать свой Telegram или Email — они сразу появятся в блоке контактов
+  // ── 4. Contacts & Socials ──────────────────────────────────────────────────
+  // 👇 Add Telegram or Email anytime — they appear automatically in #contact
   contacts: {
     github: {
       label: "GitHub",
       value: "github.com/Sh1b3r",
       url: "https://github.com/Sh1b3r",
     },
-    telegram: null, // Пример: { label: "Telegram", value: "@username", url: "https://t.me/username" }
-    email: null,    // Пример: { label: "Email", value: "ivan@example.com", url: "mailto:ivan@example.com" }
+    telegram: null, // Example: { label: "Telegram", value: "@handle", url: "https://t.me/handle" }
+    email: null,    // Example: { label: "Email", value: "ivan@example.com", url: "mailto:ivan@example.com" }
   },
 };

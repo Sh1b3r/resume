@@ -1,51 +1,68 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Морозов Иван Дмитриевич — Резюме</title>
+  <title>Ivan Morozov — Frontend &amp; Interactive Web Developer</title>
   <meta
     name="description"
-    content="Портфолио и академические достижения Ивана Морозова: веб-разработка на Vercel, похвальные листы, олимпиады Хмельницкой области и профессиональный маршрут."
+    content="Interactive developer portfolio of Ivan Morozov (Sh1b3r): Nous Matrix, Crimson Echo, PotionsCraft, ComicFlow, and FilmSpace — built with React 19, Canvas 2D, Web Audio, Upstash Redis, Supabase, and PWA."
   />
-  <meta name="theme-color" content="#0E131A" id="metaThemeColor" />
+  <meta name="theme-color" content="#070A0F" />
+  <meta name="robots" content="index, follow" />
 
-  <!-- Favicon & Social Preview (Open Graph / Telegram / Discord) -->
+  <!-- Favicon & Social Preview (Open Graph / Twitter) -->
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Морозов Иван Дмитриевич — Резюме" />
+  <meta property="og:title" content="Ivan Morozov — Frontend & Interactive Web Developer" />
   <meta
     property="og:description"
-    content="Веб-разработка на Vercel (React, Three.js, PWA), 4 первых места на олимпиадах Хмельницкой области, похвальные листы 5–7 классов и образовательный маршрут."
+    content="Shipped systems & interactive web builds: Nous Matrix, Crimson Echo, PotionsCraft, ComicFlow, and FilmSpace."
   />
   <meta property="og:image" content="./assets/portrait.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Морозов Иван Дмитриевич — Резюме" />
+  <meta name="twitter:title" content="Ivan Morozov — Developer Portfolio" />
   <meta
     name="twitter:description"
-    content="Портфолио и академические достижения Ивана Морозова."
+    content="React 19, Canvas 2D physics, Web Audio synthesis, Upstash Redis, Supabase, and offline-first PWAs."
   />
   <meta name="twitter:image" content="./assets/portrait.jpg" />
 
-  <!-- Editorial serif + warm humanist sans with full Cyrillic & Latin support -->
+  <!-- Structured Data (SEO) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ivan Morozov",
+      "alternateName": "Sh1b3r",
+      "jobTitle": "Frontend & Interactive Web Developer",
+      "sameAs": ["https://github.com/Sh1b3r"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Khmelnytskyi Oblast",
+        "addressCountry": "UA"
+      }
+    }
+  </script>
+
+  <!-- Editorial serif + crisp UI sans + technical monospace -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="theme-light">
-  <!-- Instant global solar day/night theme on <body> (real sunrise/sunset for visitor's timezone & season).
-       In DevTools (F12), simply swap class="theme-light" <-> class="theme-dark" on <body> to preview! -->
-  <script src="./solar.js"></script>
+<body class="theme-dark">
+  <a href="#mainContent" class="skip-link" data-i18n="skipLink">Skip to main content</a>
 
-  <!-- Warm subtle ambient glow layer -->
+  <!-- Subtle architectural grid & ambient glow -->
+  <div class="ambient-grid" aria-hidden="true"></div>
   <div class="ambient-veil" aria-hidden="true"></div>
 
-  <!-- Sticky Editorial Header (artdeseo-inspired, zero language switcher, only clock) -->
+  <!-- Sticky Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Home">
@@ -56,19 +73,18 @@
           </span>
         </span>
         <span class="brand-text">
-          <span class="brand-name" data-i18n="brand.monogram">Морозов Иван</span>
+          <span class="brand-name" data-i18n="brand.monogram">Ivan Morozov</span>
           <span class="brand-divider" aria-hidden="true">/</span>
-          <span class="brand-sub" data-i18n="brand.subtitle">РЕЗЮМЕ</span>
+          <span class="brand-sub" data-i18n="brand.subtitle">DEV PORTFOLIO</span>
         </span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#about" class="nav-link draw-line" data-section="about" data-i18n="nav.about">О себе</a>
-        <a href="#skills" class="nav-link draw-line" data-section="skills" data-i18n="nav.skills">Стек</a>
-        <a href="#projects" class="nav-link draw-line" data-section="projects" data-i18n="nav.projects">Проекты</a>
-        <a href="#roadmap" class="nav-link draw-line" data-section="roadmap" data-i18n="nav.roadmap">Маршрут</a>
-        <a href="#achievements" class="nav-link draw-line" data-section="achievements" data-i18n="nav.achievements">Достижения</a>
-        <a href="#contact" class="nav-link draw-line" data-section="contact" data-i18n="nav.contact">Контакты</a>
+        <a href="#projects" class="nav-link draw-line" data-section="projects" data-i18n="nav.projects">Projects</a>
+        <a href="#skills" class="nav-link draw-line" data-section="skills" data-i18n="nav.skills">Skills</a>
+        <a href="#about" class="nav-link draw-line" data-section="about" data-i18n="nav.about">About</a>
+        <a href="#achievements" class="nav-link draw-line" data-section="achievements" data-i18n="nav.achievements">Honors</a>
+        <a href="#contact" class="nav-link draw-line" data-section="contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="header-right">
@@ -77,7 +93,7 @@
           <span aria-hidden="true">↓</span>
         </button>
 
-        <div class="time-pill" id="timePill" aria-live="polite">
+        <div class="time-pill" id="timePill" aria-live="off">
           <span class="time-dot" aria-hidden="true"></span>
           <span class="time-label" id="timeLabel"></span>
         </div>
@@ -90,7 +106,7 @@
           aria-controls="mobileDrawer"
           data-i18n="nav.menu"
         >
-          Меню
+          Menu
         </button>
       </div>
     </div>
@@ -103,51 +119,50 @@
   <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
   <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="drawer-head">
-      <button type="button" class="drawer-close" id="drawerClose" data-i18n="nav.close">Закрыть</button>
+      <button type="button" class="drawer-close" id="drawerClose" data-i18n="nav.close">Close</button>
     </div>
     <nav class="drawer-nav" aria-label="Mobile navigation">
-      <a href="#about" class="drawer-link" data-i18n="nav.about">О себе</a>
-      <a href="#skills" class="drawer-link" data-i18n="nav.skills">Стек</a>
-      <a href="#projects" class="drawer-link" data-i18n="nav.projects">Проекты</a>
-      <a href="#roadmap" class="drawer-link" data-i18n="nav.roadmap">Маршрут</a>
-      <a href="#achievements" class="drawer-link" data-i18n="nav.achievements">Достижения</a>
-      <a href="#contact" class="drawer-link" data-i18n="nav.contact">Контакты</a>
+      <a href="#projects" class="drawer-link" data-i18n="nav.projects">Projects</a>
+      <a href="#skills" class="drawer-link" data-i18n="nav.skills">Skills</a>
+      <a href="#about" class="drawer-link" data-i18n="nav.about">About</a>
+      <a href="#achievements" class="drawer-link" data-i18n="nav.achievements">Honors</a>
+      <a href="#contact" class="drawer-link" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="drawer-foot">
       <p class="drawer-location" data-i18n="footer.location"></p>
     </div>
   </aside>
 
-  <main id="top">
-    <!-- 1. HERO SECTION -->
-    <section class="chapter hero-chapter" aria-labelledby="heroHeading">
+  <main id="mainContent">
+    <!-- 1. HERO -->
+    <section class="chapter hero-chapter" id="top" aria-labelledby="heroHeading">
       <div class="container hero-grid">
         <div class="hero-copy reveal-group" data-reveal>
           <p class="eyebrow reveal-child" style="--delay: 0ms" data-i18n="hero.eyebrow"></p>
-          <h1 class="hero-title reveal-child" id="heroHeading" style="--delay: 90ms">
-            <span data-i18n="hero.nameFirst">Морозов Иван</span>
-            <span class="hero-title-italic" data-i18n="hero.namePatronymic">Дмитриевич</span>
+          <h1 class="hero-title reveal-child" id="heroHeading" style="--delay: 80ms">
+            <span data-i18n="hero.nameFirst">Ivan Morozov</span>
+            <span class="hero-title-sub" data-i18n="hero.nameSecond">Engineering interfaces that feel alive.</span>
           </h1>
-          <p class="hero-tagline reveal-child" style="--delay: 180ms" data-i18n="hero.tagline"></p>
+          <p class="hero-tagline reveal-child" style="--delay: 160ms" data-i18n="hero.tagline"></p>
 
-          <div class="hero-actions reveal-child" style="--delay: 260ms">
-            <a href="#projects" class="cta-underline">
-              <span data-i18n="hero.ctaPrimary"></span>
+          <div class="hero-actions reveal-child" style="--delay: 240ms">
+            <a href="#projects" class="cta-primary">
+              <span data-i18n="hero.ctaPrimary">Explore Projects</span>
               <span class="arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#achievements" class="cta-ghost">
-              <span data-i18n="hero.ctaSecondary"></span>
+            <a href="#contact" class="cta-ghost">
+              <span data-i18n="hero.ctaSecondary">Contact &amp; Links</span>
             </a>
           </div>
 
-          <dl class="hero-stats reveal-child" id="heroStats" style="--delay: 340ms"></dl>
+          <dl class="hero-stats reveal-child" id="heroStats" style="--delay: 320ms"></dl>
         </div>
 
         <figure class="hero-portrait-wrap reveal-card" data-reveal>
           <div class="portrait-frame">
             <img
               src="./assets/portrait.jpg"
-              alt="Морозов Иван Дмитриевич"
+              alt="Ivan Morozov portrait"
               class="portrait-img"
               width="1200"
               height="1130"
@@ -167,35 +182,56 @@
       </div>
     </section>
 
-    <!-- 2. THREE PERSPECTIVES / DIRECTIONS (artdeseo-inspired) -->
-    <section class="chapter section-border" id="directions" aria-labelledby="directionsHeading">
+    <!-- 2. INTERACTIVE PROJECT SHOWCASE -->
+    <section class="chapter section-border" id="projects" aria-labelledby="projectsHeading">
       <div class="container">
         <div class="section-split-head reveal-group" data-reveal>
           <div>
-            <p class="eyebrow reveal-child" style="--delay: 0ms" data-i18n="directions.eyebrow"></p>
-            <h2 class="section-title reveal-child" id="directionsHeading" style="--delay: 90ms" data-i18n-multiline="directions.title"></h2>
+            <p class="eyebrow reveal-child" style="--delay: 0ms" data-i18n="projects.eyebrow"></p>
+            <h2 class="section-title reveal-child" id="projectsHeading" style="--delay: 80ms" data-i18n="projects.title"></h2>
           </div>
-          <p class="section-intro reveal-child" style="--delay: 170ms" data-i18n="directions.intro"></p>
+          <p class="section-intro reveal-child" style="--delay: 150ms" data-i18n="projects.subtitle"></p>
         </div>
 
-        <div class="directions-grid" id="directionsGrid"></div>
+        <div class="filter-bar" id="projectFilters" role="toolbar" aria-label="Filter projects by category"></div>
+        <div class="projects-showcase" id="projectsShowcase" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- 3. ABOUT / STATEMENT (enriched with Професії.txt) -->
+    <!-- 3. FILTERABLE SKILLS MATRIX -->
+    <section class="chapter section-border" id="skills" aria-labelledby="skillsHeading">
+      <div class="container">
+        <div class="section-split-head reveal-group" data-reveal>
+          <div>
+            <p class="eyebrow reveal-child" style="--delay: 0ms" data-i18n="skills.eyebrow"></p>
+            <h2 class="section-title reveal-child" id="skillsHeading" style="--delay: 80ms" data-i18n="skills.title"></h2>
+          </div>
+          <p class="section-intro reveal-child" style="--delay: 150ms" data-i18n="skills.subtitle"></p>
+        </div>
+
+        <div class="filter-bar" id="skillFilters" role="toolbar" aria-label="Filter skills by discipline"></div>
+        <div class="skills-matrix" id="skillsMatrix" aria-live="polite"></div>
+
+        <div class="languages-strip reveal-card" data-reveal>
+          <span class="languages-label" data-i18n="skills.languagesTitle"></span>
+          <ul class="languages-list" id="languagesList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT & ENGINEERING APPROACH -->
     <section class="chapter section-border" id="about" aria-labelledby="aboutHeading">
       <div class="container about-grid">
         <div class="about-lead reveal-group" data-reveal>
           <p class="eyebrow reveal-child" style="--delay: 0ms" data-i18n="about.eyebrow"></p>
-          <h2 class="section-title reveal-child" id="aboutHeading" style="--delay: 90ms" data-i18n-multiline="about.title"></h2>
-          <dl class="about-facts reveal-child" id="aboutFacts" style="--delay: 180ms"></dl>
+          <h2 class="section-title reveal-child" id="aboutHeading" style="--delay: 80ms" data-i18n-multiline="about.title"></h2>
+          <dl class="about-facts reveal-child" id="aboutFacts" style="--delay: 160ms"></dl>
         </div>
 
         <div class="about-body reveal-group" data-reveal>
           <p class="editorial-paragraph reveal-child" style="--delay: 80ms" data-i18n="about.body1"></p>
           <p class="editorial-paragraph reveal-child" style="--delay: 160ms" data-i18n="about.body2"></p>
-          <p class="editorial-paragraph reveal-child" style="--delay: 240ms" data-i18n="about.body3"></p>
-          <div class="about-signature reveal-child" style="--delay: 310ms" aria-hidden="true">
+          <div class="about-signature reveal-child" style="--delay: 240ms" aria-hidden="true">
             <span class="sig-mark sig-mark--lg">
               <span class="sig-ink"></span>
               <span class="sig-dot"></span>
@@ -205,96 +241,35 @@
       </div>
     </section>
 
-    <!-- 4. TECH STACK & LANGUAGES -->
-    <section class="chapter section-border" id="skills" aria-labelledby="skillsHeading">
-      <div class="container">
-        <div class="section-split-head reveal-group" data-reveal>
-          <div>
-            <p class="eyebrow reveal-child" style="--delay: 0ms" data-i18n="skills.eyebrow"></p>
-            <h2 class="section-title reveal-child" id="skillsHeading" style="--delay: 90ms" data-i18n-multiline="skills.title"></h2>
-          </div>
-          <p class="section-intro reveal-child" style="--delay: 170ms" data-i18n="skills.subtitle"></p>
-        </div>
-
-        <div class="skills-grid" id="skillsGrid"></div>
-      </div>
-    </section>
-
-    <!-- 5. WEB ACHIEVEMENTS — VERCEL PROJECTS (with live previews for featured) -->
-    <section class="chapter section-border" id="projects" aria-labelledby="projectsHeading">
-      <div class="container">
-        <div class="section-split-head reveal-group" data-reveal>
-          <div>
-            <p class="eyebrow reveal-child" style="--delay: 0ms" data-i18n="projects.eyebrow"></p>
-            <h2 class="section-title reveal-child" id="projectsHeading" style="--delay: 90ms" data-i18n="projects.title"></h2>
-          </div>
-          <p class="section-intro reveal-child" style="--delay: 170ms" data-i18n="projects.subtitle"></p>
-        </div>
-
-        <div class="projects-featured-grid" id="projectsFeaturedGrid"></div>
-        <div class="projects-grid" id="projectsGrid"></div>
-      </div>
-    </section>
-
-    <!-- 6. PROGRESS TIMELINE -->
-    <section class="chapter section-border" id="timeline" aria-labelledby="timelineHeading">
-      <div class="container">
-        <div class="section-split-head reveal-group" data-reveal>
-          <div>
-            <p class="eyebrow reveal-child" style="--delay: 0ms" data-i18n="timeline.eyebrow"></p>
-            <h2 class="section-title reveal-child" id="timelineHeading" style="--delay: 90ms" data-i18n-multiline="timeline.title"></h2>
-          </div>
-          <p class="section-intro reveal-child" style="--delay: 170ms" data-i18n="timeline.subtitle"></p>
-        </div>
-
-        <ol class="timeline-grid" id="timelineGrid"></ol>
-      </div>
-    </section>
-
-    <!-- 7. CAREER VECTOR & EDUCATIONAL ROADMAP (from Професії.txt) -->
-    <section class="chapter section-border" id="roadmap" aria-labelledby="roadmapHeading">
-      <div class="container">
-        <div class="section-split-head reveal-group" data-reveal>
-          <div>
-            <p class="eyebrow reveal-child" style="--delay: 0ms" data-i18n="roadmap.eyebrow"></p>
-            <h2 class="section-title reveal-child" id="roadmapHeading" style="--delay: 90ms" data-i18n-multiline="roadmap.title"></h2>
-          </div>
-          <p class="section-intro reveal-child" style="--delay: 170ms" data-i18n="roadmap.intro"></p>
-        </div>
-
-        <div class="roadmap-grid" id="roadmapGrid"></div>
-      </div>
-    </section>
-
-    <!-- 6. ACADEMIC ACHIEVEMENTS & OLYMPIADS (artdeseo 3-column hairline cards) -->
+    <!-- 5. ACADEMIC CREDENTIALS & OLYMPIADS -->
     <section class="chapter section-border" id="achievements" aria-labelledby="achievementsHeading">
       <div class="container">
         <div class="section-split-head reveal-group" data-reveal>
           <div>
             <p class="eyebrow reveal-child" style="--delay: 0ms" data-i18n="achievements.eyebrow"></p>
-            <h2 class="section-title reveal-child" id="achievementsHeading" style="--delay: 90ms" data-i18n="achievements.title"></h2>
+            <h2 class="section-title reveal-child" id="achievementsHeading" style="--delay: 80ms" data-i18n="achievements.title"></h2>
           </div>
-          <p class="section-intro reveal-child" style="--delay: 170ms" data-i18n="achievements.subtitle"></p>
+          <p class="section-intro reveal-child" style="--delay: 150ms" data-i18n="achievements.subtitle"></p>
         </div>
 
         <div class="achievements-grid" id="achievementsGrid"></div>
       </div>
     </section>
 
-    <!-- 9. CONTACT & PRINT PDF (artdeseo-inspired closing split) -->
+    <!-- 6. CONTACT & SOCIALS -->
     <section class="chapter section-border" id="contact" aria-labelledby="contactHeading">
       <div class="container contact-grid">
         <div class="contact-lead reveal-group" data-reveal>
           <p class="eyebrow reveal-child" style="--delay: 0ms" data-i18n="contact.eyebrow"></p>
-          <h2 class="section-title reveal-child" id="contactHeading" style="--delay: 90ms" data-i18n-multiline="contact.title"></h2>
-          <p class="section-intro contact-intro reveal-child" style="--delay: 170ms" data-i18n="contact.intro"></p>
-          <div class="contact-actions reveal-child" style="--delay: 240ms">
-            <button type="button" class="cta-ghost contact-pdf-btn" data-print-trigger>
-              <span data-i18n="contact.printCta"></span>
+          <h2 class="section-title reveal-child" id="contactHeading" style="--delay: 80ms" data-i18n-multiline="contact.title"></h2>
+          <p class="section-intro contact-intro reveal-child" style="--delay: 150ms" data-i18n="contact.intro"></p>
+          <div class="contact-actions reveal-child" style="--delay: 220ms">
+            <button type="button" class="cta-primary" data-print-trigger>
+              <span data-i18n="contact.printCta">Export PDF</span>
               <span aria-hidden="true">↓</span>
             </button>
             <button type="button" class="cta-ghost contact-copy-btn" id="copyLinkBtn">
-              <span id="copyLinkLabel" data-i18n="contact.copyCta"></span>
+              <span id="copyLinkLabel" data-i18n="contact.copyCta">Copy portfolio link</span>
             </button>
           </div>
         </div>
@@ -306,7 +281,44 @@
     </section>
   </main>
 
-  <!-- Minimal Single-Row Editorial Footer (artdeseo-inspired, zero theme mentions) -->
+  <!-- Project Architecture Deep-Dive Modal -->
+  <dialog class="project-modal" id="projectModal" aria-labelledby="modalTitle">
+    <div class="modal-shell">
+      <div class="modal-topbar">
+        <span class="modal-role" id="modalRole"></span>
+        <button type="button" class="modal-close" id="modalClose">
+          <span data-i18n="projects.modal.close">Close</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="modal-media">
+        <img id="modalImage" src="" alt="" width="960" height="600" />
+      </div>
+
+      <div class="modal-content">
+        <div class="modal-head">
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <span class="modal-year" id="modalYear"></span>
+        </div>
+        <p class="modal-summary" id="modalSummary"></p>
+
+        <div class="modal-block">
+          <h4 class="modal-subhead" data-i18n="projects.modal.architecture">Architecture &amp; Key Features</h4>
+          <ul class="modal-highlights" id="modalHighlights"></ul>
+        </div>
+
+        <div class="modal-block">
+          <h4 class="modal-subhead" data-i18n="projects.modal.stack">Verified Tech Stack</h4>
+          <div class="modal-tags" id="modalTags"></div>
+        </div>
+
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Minimal Editorial Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-col">
@@ -314,7 +326,6 @@
         <span class="footer-sep" aria-hidden="true">·</span>
         <span class="footer-muted" data-i18n="footer.location"></span>
       </div>
-
       <div class="footer-col">
         <a href="#top" class="footer-top draw-line">
           <span data-i18n="footer.backToTop"></span>
