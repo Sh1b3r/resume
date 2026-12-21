@@ -223,7 +223,7 @@ export const TRANSLATIONS = {
       locationLabel: "Location",
       locationValue: "Khmelnytskyi Region, Ukraine",
       vercelLabel: "Live Deploys",
-      vercelValue: "4 Production Apps on Vercel",
+      vercelValue: "5 Production Apps on Vercel",
     },
     footer: {
       rights: "Ivan Morozov",
@@ -430,7 +430,7 @@ export const TRANSLATIONS = {
       locationLabel: "Локація",
       locationValue: "Хмельницька область, Україна",
       vercelLabel: "Деплої",
-      vercelValue: "4 живих проєкти на Vercel",
+      vercelValue: "5 живих проєктів на Vercel",
     },
     footer: {
       rights: "Морозов Іван Дмитрович",
@@ -637,7 +637,7 @@ export const TRANSLATIONS = {
       locationLabel: "Локация",
       locationValue: "Хмельницкая область, Украина",
       vercelLabel: "Деплои",
-      vercelValue: "4 живых проекта на Vercel",
+      vercelValue: "5 живых проектов на Vercel",
     },
     footer: {
       rights: "Морозов Иван Дмитриевич",
