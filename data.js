@@ -36,7 +36,7 @@ export const PORTFOLIO_DATA = {
       name: "Crimson Echo",
       category: "graphics",
       year: "2026",
-      liveUrl: "https://crimson-echo-eta.vercel.app",
+      liveUrl: "https://crimson-echo-game.vercel.app",
       repoUrl: "https://github.com/Sh1b3r/crimson-echo",
       preview: "./assets/previews/crimsonecho.jpg",
       metrics: ["60 FPS Raycaster", "50 Levels", "Web Audio Synth"],
