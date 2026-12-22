@@ -163,9 +163,9 @@ export const PORTFOLIO_DATA = {
 
   // 👇 Fill in Stage II places when results arrive (e.g., place: 1, 2, or 3)
   stage2Olympiads: [
+    { id: "ukrainian", place: 3, score: "49 / 100" },
     { id: "physics",   place: null },
     { id: "math",      place: null },
-    { id: "ukrainian", place: null },
   ],
 
   // ── 4. Contacts & Socials ──────────────────────────────────────────────────

@@ -504,11 +504,12 @@ function renderAchievements() {
 
   const stage2Rows = PORTFOLIO_DATA.stage2Olympiads.map((item) => {
     const hasResult = item.place !== null && item.place !== undefined;
+    const scoreText = item.score && t.achievements.scoreFormat ? t.achievements.scoreFormat(item.score) : "";
     return {
       pillText: hasResult ? t.achievements.placeFormat(item.place) : t.achievements.cards.stage2.pendingLabel,
       pillClass: placeVariant(item.place),
       title: t.achievements.subjects[item.id] || item.id,
-      sub: hasResult ? (item.note || "") : t.achievements.cards.stage2.pendingNote,
+      sub: hasResult ? (scoreText || item.note || "") : t.achievements.cards.stage2.pendingNote,
     };
   });
 

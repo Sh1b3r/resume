@@ -203,6 +203,7 @@ export const TRANSLATIONS = {
         if (n === 3) return "3rd place";
         return `${n}th place`;
       },
+      scoreFormat: (s) => `${s} pts`,
       subjects: {
         math: "Mathematics",
         physics: "Physics",
@@ -410,6 +411,7 @@ export const TRANSLATIONS = {
         },
       },
       placeFormat: (n) => `${n} місце`,
+      scoreFormat: (s) => `${s} балів`,
       subjects: {
         math: "Математика",
         physics: "Фізика",
@@ -617,6 +619,7 @@ export const TRANSLATIONS = {
         },
       },
       placeFormat: (n) => `${n} место`,
+      scoreFormat: (s) => `${s} баллов`,
       subjects: {
         math: "Математика",
         physics: "Физика",
