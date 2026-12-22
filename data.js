@@ -12,6 +12,25 @@ export const PORTFOLIO_DATA = {
   // ── 1. Flagship Projects (Verified from local workspaces & Vercel) ─────────
   projects: [
     {
+      id: "valvelogic",
+      name: "ValveLogic",
+      category: "graphics",
+      year: "2026",
+      liveUrl: "https://valvelogic.vercel.app",
+      repoUrl: null,
+      preview: "./assets/previews/valvelogic.jpg",
+      metrics: ["Three.js 3D", "Boolean Sim", "Custom ICs"],
+      stack: [
+        "Three.js (WebGL)",
+        "Vanilla ES6+ JS",
+        "Vite 6",
+        "Web Audio API",
+        "Circuit Simulator",
+        "PWA Service Worker",
+      ],
+      featured: true,
+    },
+    {
       id: "nousmatrix",
       name: "Nous Matrix",
       category: "fullstack",
@@ -94,7 +113,7 @@ export const PORTFOLIO_DATA = {
       category: "fullstack",
       year: "2026",
       liveUrl: "https://filmspace-cinema.vercel.app",
-      repoUrl: null,
+      repoUrl: "https://github.com/Sh1b3r/FIlmSpace",
       preview: "./assets/previews/filmspace.jpg",
       metrics: ["Supabase Auth", "Cinemeta API", "Capacitor Mobile"],
       stack: [
@@ -113,29 +132,30 @@ export const PORTFOLIO_DATA = {
   // ── 2. Filterable Skills Matrix (Mapped to real projects) ──────────────────
   skills: [
     { name: "React 19", category: "frontend", projects: ["Nous Matrix", "PotionsCraft"] },
-    { name: "JavaScript (ES6+)", category: "frontend", projects: ["Nous Matrix", "Crimson Echo", "PotionsCraft", "ComicFlow", "FilmSpace"] },
-    { name: "HTML5 & Semantic A11y", category: "frontend", projects: ["Nous Matrix", "Crimson Echo", "PotionsCraft", "ComicFlow", "FilmSpace"] },
-    { name: "CSS3 & Responsive Systems", category: "frontend", projects: ["Nous Matrix", "Crimson Echo", "PotionsCraft", "ComicFlow", "FilmSpace"] },
-    { name: "Multi-Language i18n", category: "frontend", projects: ["Nous Matrix", "Crimson Echo", "PotionsCraft", "FilmSpace"] },
-    { name: "PWA & Service Workers", category: "frontend", projects: ["PotionsCraft", "ComicFlow", "FilmSpace"] },
+    { name: "JavaScript (ES6+)", category: "frontend", projects: ["ValveLogic", "Nous Matrix", "Crimson Echo", "PotionsCraft", "ComicFlow", "FilmSpace"] },
+    { name: "HTML5 & Semantic A11y", category: "frontend", projects: ["ValveLogic", "Nous Matrix", "Crimson Echo", "PotionsCraft", "ComicFlow", "FilmSpace"] },
+    { name: "CSS3 & Responsive Systems", category: "frontend", projects: ["ValveLogic", "Nous Matrix", "Crimson Echo", "PotionsCraft", "ComicFlow", "FilmSpace"] },
+    { name: "Multi-Language i18n", category: "frontend", projects: ["ValveLogic", "Nous Matrix", "Crimson Echo", "PotionsCraft", "FilmSpace"] },
+    { name: "PWA & Service Workers", category: "frontend", projects: ["ValveLogic", "PotionsCraft", "ComicFlow", "FilmSpace"] },
 
+    { name: "Three.js (WebGL 3D)", category: "graphics", projects: ["ValveLogic"] },
     { name: "HTML5 Canvas 2D", category: "graphics", projects: ["Crimson Echo"] },
     { name: "2D Raycasting & Physics", category: "graphics", projects: ["Crimson Echo"] },
-    { name: "Web Audio API Synthesis", category: "graphics", projects: ["Crimson Echo", "PotionsCraft"] },
-    { name: "Motion & Scroll Choreography", category: "graphics", projects: ["Nous Matrix", "PotionsCraft", "ComicFlow"] },
+    { name: "Web Audio API Synthesis", category: "graphics", projects: ["ValveLogic", "Crimson Echo", "PotionsCraft"] },
+    { name: "Motion & Scroll Choreography", category: "graphics", projects: ["ValveLogic", "Nous Matrix", "PotionsCraft", "ComicFlow"] },
     { name: "html2canvas Export", category: "graphics", projects: ["Nous Matrix"] },
 
     { name: "Node.js & HTTP Servers", category: "backend", projects: ["Crimson Echo", "ComicFlow", "Nous Matrix"] },
-    { name: "Vercel Serverless Functions", category: "backend", projects: ["Nous Matrix"] },
+    { name: "Vercel Serverless Functions", category: "backend", projects: ["Nous Matrix", "Crimson Echo"] },
     { name: "Upstash Redis", category: "backend", projects: ["Nous Matrix"] },
     { name: "Supabase Auth & Sync", category: "backend", projects: ["FilmSpace"] },
     { name: "REST & Cinemeta / Enka APIs", category: "backend", projects: ["Nous Matrix", "FilmSpace"] },
 
-    { name: "Vite 6 / 7", category: "tooling", projects: ["Nous Matrix", "PotionsCraft"] },
+    { name: "Vite 6 / 7", category: "tooling", projects: ["ValveLogic", "Nous Matrix", "PotionsCraft"] },
     { name: "Vitest & Node Test Runner", category: "tooling", projects: ["PotionsCraft", "Nous Matrix"] },
     { name: "Sharp Image Pipelines", category: "tooling", projects: ["ComicFlow"] },
     { name: "Capacitor (Mobile Packaging)", category: "tooling", projects: ["FilmSpace"] },
-    { name: "Git, GitHub & Vercel", category: "tooling", projects: ["Nous Matrix", "PotionsCraft", "ComicFlow", "FilmSpace"] },
+    { name: "Git, GitHub & Vercel", category: "tooling", projects: ["ValveLogic", "Nous Matrix", "Crimson Echo", "PotionsCraft", "ComicFlow", "FilmSpace"] },
   ],
 
   languages: [

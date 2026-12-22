@@ -22,9 +22,9 @@ export function detectLanguage() {
 export const TRANSLATIONS = {
   en: {
     meta: {
-      title: "Ivan Morozov — Frontend & Interactive Web Developer",
+      title: "Ivan Morozov",
       description:
-        "Interactive developer portfolio of Ivan Morozov (Sh1b3r): Nous Matrix, Crimson Echo, PotionsCraft, ComicFlow, and FilmSpace — built with React 19, Canvas 2D, Web Audio, Upstash Redis, Supabase, and PWA.",
+        "Interactive developer portfolio of Ivan Morozov (Sh1b3r): ValveLogic, Nous Matrix, Crimson Echo, PotionsCraft, ComicFlow, and FilmSpace — built with Three.js, React 19, Canvas 2D, Web Audio, Upstash Redis, Supabase, and PWA.",
     },
     skipLink: "Skip to main content",
     brand: {
@@ -53,9 +53,9 @@ export const TRANSLATIONS = {
       photoCaptionTitle: "Ivan Morozov (Sh1b3r)",
       photoCaptionSub: "Khmelnytskyi, Ukraine · 2026",
       stats: [
-        { value: "05", label: "Flagship builds" },
+        { value: "06", label: "Flagship builds" },
         { value: "135+", label: "Simulated variants" },
-        { value: "60fps", label: "Custom raycasting" },
+        { value: "60fps", label: "3D & 2D engines" },
         { value: "4×1st", label: "Regional olympiads" },
       ],
     },
@@ -67,7 +67,7 @@ export const TRANSLATIONS = {
       filters: {
         all: "All",
         fullstack: "Full-Stack & Data",
-        graphics: "Canvas & Games",
+        graphics: "3D, Canvas & Games",
         frontend: "React & Simulators",
         pwa: "PWA & Pipelines",
       },
@@ -82,6 +82,16 @@ export const TRANSLATIONS = {
         localNote: "Runs locally via Node.js HTTP server (`npm run dev`)",
       },
       items: {
+        valvelogic: {
+          role: "3D Hydraulic Boolean Logic Game",
+          summary:
+            "Tactile Three.js 3D tabletop puzzle game & infinite workshop where players wire hydraulic valves, build Boolean logic gates, package custom ICs, and verify live truth tables.",
+          highlights: [
+            "Full-screen Three.js WebGL 3D tabletop renderer with tactile valves, pipes, levers, and an in-world smartphone HUD & task clipboard.",
+            "Custom Boolean circuit graph & simulation engine (CircuitGraph, Simulator, GateRegistry, PlacementSolver) with Undo/Redo HistoryStack.",
+            "Reusable CustomChipRegistry + shareable BlueprintCodec, procedural Web Audio sound effects, 11 campaign levels + infinite Sandbox, i18n, and offline PWA.",
+          ],
+        },
         nousmatrix: {
           role: "Full-Stack Analytics & Simulator",
           summary:
@@ -224,7 +234,7 @@ export const TRANSLATIONS = {
       locationLabel: "Location",
       locationValue: "Khmelnytskyi Region, Ukraine",
       vercelLabel: "Live Deploys",
-      vercelValue: "5 Production Apps on Vercel",
+      vercelValue: "6 Production Apps on Vercel",
     },
     footer: {
       rights: "Ivan Morozov",
@@ -235,9 +245,9 @@ export const TRANSLATIONS = {
 
   uk: {
     meta: {
-      title: "Морозов Іван — Frontend та Інтерактивний Веброзробник",
+      title: "Ivan Morozov",
       description:
-        "Інтерактивне портфоліо розробника Івана Морозова (Sh1b3r): Nous Matrix, Crimson Echo, PotionsCraft, ComicFlow та FilmSpace — React 19, Canvas 2D, Web Audio, Upstash Redis, Supabase і PWA.",
+        "Інтерактивне портфоліо розробника Івана Морозова (Sh1b3r): ValveLogic, Nous Matrix, Crimson Echo, PotionsCraft, ComicFlow та FilmSpace — Three.js, React 19, Canvas 2D, Web Audio, Upstash Redis, Supabase і PWA.",
     },
     skipLink: "Перейти до основного змісту",
     brand: {
@@ -266,9 +276,9 @@ export const TRANSLATIONS = {
       photoCaptionTitle: "Іван Морозов (Sh1b3r)",
       photoCaptionSub: "Хмельницька область · 2026",
       stats: [
-        { value: "05", label: "Ключових проєктів" },
+        { value: "06", label: "Ключових проєктів" },
         { value: "135+", label: "Варіантів у симуляторі" },
-        { value: "60fps", label: "Власний raycasting" },
+        { value: "60fps", label: "3D і 2D рушії" },
         { value: "4×1", label: "Перших місця" },
       ],
     },
@@ -280,7 +290,7 @@ export const TRANSLATIONS = {
       filters: {
         all: "Усі",
         fullstack: "Full-Stack і Дані",
-        graphics: "Canvas та Ігри",
+        graphics: "3D, Canvas та Ігри",
         frontend: "React і Симулятори",
         pwa: "PWA та Пайплайни",
       },
@@ -295,6 +305,16 @@ export const TRANSLATIONS = {
         localNote: "Запускається локально через Node.js HTTP-сервер (`npm run dev`)",
       },
       items: {
+        valvelogic: {
+          role: "3D-гра з гідравлічної булевої логіки",
+          summary:
+            "Тактильна 3D-головоломка на Three.js і нескінченна майстерня, де гравці з’єднують гідравлічні клапани, будують логічні вентилі, створюють власні мікросхеми й перевіряють таблиці істинності.",
+          highlights: [
+            "Повноекранний Three.js WebGL 3D-стіл із тактильними клапанами, трубами, важелями та внутрішньоігровим смартфоном HUD і планшетом завдань.",
+            "Власний граф і симулятор булевих схем (CircuitGraph, Simulator, GateRegistry, PlacementSolver) зі стеком скасування/повтору HistoryStack.",
+            "Створення власних чипів (CustomChipRegistry) та серіалізація креслень (BlueprintCodec), Web Audio звук, 11 рівнів + пісочниця, i18n та офлайн PWA.",
+          ],
+        },
         nousmatrix: {
           role: "Full-Stack аналітика та симулятор",
           summary:
@@ -432,7 +452,7 @@ export const TRANSLATIONS = {
       locationLabel: "Локація",
       locationValue: "Хмельницька область, Україна",
       vercelLabel: "Деплої",
-      vercelValue: "5 живих проєктів на Vercel",
+      vercelValue: "6 живих проєктів на Vercel",
     },
     footer: {
       rights: "Морозов Іван Дмитрович",
@@ -443,9 +463,9 @@ export const TRANSLATIONS = {
 
   ru: {
     meta: {
-      title: "Морозов Иван — Frontend и Интерактивный Веб-разработчик",
+      title: "Ivan Morozov",
       description:
-        "Интерактивное портфолио разработчика Ивана Морозова (Sh1b3r): Nous Matrix, Crimson Echo, PotionsCraft, ComicFlow и FilmSpace — React 19, Canvas 2D, Web Audio, Upstash Redis, Supabase и PWA.",
+        "Интерактивное портфолио разработчика Ивана Морозова (Sh1b3r): ValveLogic, Nous Matrix, Crimson Echo, PotionsCraft, ComicFlow и FilmSpace — Three.js, React 19, Canvas 2D, Web Audio, Upstash Redis, Supabase и PWA.",
     },
     skipLink: "Перейти к основному содержимому",
     brand: {
@@ -474,9 +494,9 @@ export const TRANSLATIONS = {
       photoCaptionTitle: "Иван Морозов (Sh1b3r)",
       photoCaptionSub: "Хмельницкая область · 2026",
       stats: [
-        { value: "05", label: "Ключевых проектов" },
+        { value: "06", label: "Ключевых проектов" },
         { value: "135+", label: "Вариантов в симуляторе" },
-        { value: "60fps", label: "Свой raycasting" },
+        { value: "60fps", label: "3D и 2D движки" },
         { value: "4×1", label: "Первых места" },
       ],
     },
@@ -488,7 +508,7 @@ export const TRANSLATIONS = {
       filters: {
         all: "Все",
         fullstack: "Full-Stack и Данные",
-        graphics: "Canvas и Игры",
+        graphics: "3D, Canvas и Игры",
         frontend: "React и Симуляторы",
         pwa: "PWA и Пайплайны",
       },
@@ -503,6 +523,16 @@ export const TRANSLATIONS = {
         localNote: "Запускается локально через Node.js HTTP-сервер (`npm run dev`)",
       },
       items: {
+        valvelogic: {
+          role: "3D-игра по гидравлической булевой логике",
+          summary:
+            "Тактильная 3D-головоломка на Three.js и бесконечная мастерская, где игроки соединяют гидравлические клапаны, собирают логические вентили, создают кастомные чипы и проверяют таблицы истинности.",
+          highlights: [
+            "Полноэкранный Three.js WebGL 3D-стол с тактильными клапанами, трубами, рычагами и внутриигровым смартфоном HUD и планшетом заданий.",
+            "Собственный граф и симулятор булевых схем (CircuitGraph, Simulator, GateRegistry, PlacementSolver) со стеком отмены/повтора HistoryStack.",
+            "Свои переиспользуемые чипы (CustomChipRegistry) и сериализация чертежей (BlueprintCodec), Web Audio звук, 11 уровней + песочница, i18n и офлайн PWA.",
+          ],
+        },
         nousmatrix: {
           role: "Full-Stack аналитика и симулятор",
           summary:
@@ -640,7 +670,7 @@ export const TRANSLATIONS = {
       locationLabel: "Локация",
       locationValue: "Хмельницкая область, Украина",
       vercelLabel: "Деплои",
-      vercelValue: "5 живых проектов на Vercel",
+      vercelValue: "6 живых проектов на Vercel",
     },
     footer: {
       rights: "Морозов Иван Дмитриевич",
